@@ -22,5 +22,8 @@ First release as a KTM EduTech web application at https://keyboard.ktmedu.dev.
 - Keyboard drawn on a unit grid that scales to the screen; macOS modifier order and labels
 - Phones show the keyboard directly under the readout
 
+### Design system
+- Exceptions E1 (keyboard palette), E2 (typography) and E3 (Signature Gold logo) approved by Kyd Tantano Masong on 2026-12-10
+
 ### Fixed
 - See `docs/AUDIT.md`: 24 issues, including stuck keys on macOS, the keyboard trap, wrong macOS meanings, undefined row heights, the `Control`/`Ctrl` label mismatch and forced horizontal scrolling

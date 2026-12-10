@@ -1,5 +1,7 @@
 # Audit of the original inspector (pre-2.0)
 
+**Live:** https://keyboard.ktmedu.dev · **Repository:** https://github.com/KTM-EduTech/Interactive-QWERTY · **Fixed in:** v2.0.0
+
 Audited file: `interactive_qwerty_keyboard_shortcut_inspector.html` (single file, Tailwind Play CDN, Inter + JetBrains Mono, blue accents). Audit date: 10 December 2026. Every item below is fixed in 2.0.0 unless marked otherwise.
 
 ## Bugs

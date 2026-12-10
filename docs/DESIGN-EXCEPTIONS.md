@@ -1,14 +1,18 @@
 # Design System v1.0 exceptions: KeySense
 
+**Live:** https://keyboard.ktmedu.dev · **Repository:** https://github.com/KTM-EduTech/Interactive-QWERTY
+
 **Baseline:** KTM EduTech Design System v1.0.0 (2026-11-24). `assets/css/ktm-tokens.css` is a verbatim copy, and every app variable in `assets/css/app.css` is an alias of a v1.0 token unless listed below.
 
 **Bound to v1.0 (no exception):** light theme by default with a dark toggle; canvas, surfaces, text, borders, buttons, focus rings, cards, dialogs and the toolbar; Poppins for all body and interface text; gold used only for active and selected states, focus rings, hairlines and small indicators. No gold fills.
 
-**Status:** proposed, awaiting approval by Kyd Tantano Masong. Contrast ratios are WCAG 2.1 values computed from the hex values; axe-core 4.10 reports no WCAG 2.1 A/AA violations in either theme.
+**Status:** E1, E2 and E3 **approved** by Kyd Tantano Masong on 2026-12-10. Contrast ratios are WCAG 2.1 values computed from the hex values; axe-core 4.10 reports no WCAG 2.1 A/AA violations in either theme.
 
 ---
 
 ## E1 · Keyboard hardware palette (both themes)
+
+**Status:** Approved · Kyd Tantano Masong · 2026-12-10
 
 The virtual keyboard is a physical object, so it keeps one midnight-navy material in both themes, like the RespoTester device frames.
 
@@ -34,6 +38,8 @@ Gold is never a keycap fill: it appears only as borders, rings, small legends an
 
 ## E2 · Typography
 
+**Status:** Approved · Kyd Tantano Masong · 2026-12-10
+
 | Font | Use | v1.0 rule |
 |---|---|---|
 | Poppins | All body text, labels, buttons, dialogs | ✓ matches v1.0 |
@@ -44,9 +50,13 @@ Fallbacks: `var(--font-sans)` (Poppins → system) and `var(--font-mono)` (Couri
 
 ## E3 · Logo and favicon
 
-The header, the About dialog, the favicon and the Open Graph image use the **Signature Gold (blackbg)** mark, as requested, instead of the v1.0 3D favicon and primary wordmark. In-app, the mark sits on a small `#0D1625` tile with a faint gold border. The asset is designed for black backgrounds, so on the light header it needs a dark backing to stay legible. The tile also shows a gold "KTM" monogram (8.6:1) if ImageKit can't be reached. Same as the proposed Periodic Table exception.
+**Status:** Approved · Kyd Tantano Masong · 2026-12-10
 
-## E4 · Semantic colours and small gold text
+The header, the About dialog, the favicon and the Open Graph image use the **Signature Gold (blackbg)** mark, as requested, instead of the v1.0 3D favicon and primary wordmark. In-app, the mark sits on a small `#0D1625` tile with a faint gold border. The asset is designed for black backgrounds, so on the light header it needs a dark backing to stay legible. The tile also shows a gold "KTM" monogram (8.6:1) if ImageKit can't be reached. This matches the Signature Gold logo use proposed for the Periodic Table.
+
+## Note · Semantic colours and small gold text (no exception needed)
+
+These use the provisional v1.0 status hues and the AA-safe gold text values already used by other KTM apps, so they aren't exceptions. They're listed here for reference.
 
 | Use | Light | Dark | Ratio | Notes |
 |---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 An interactive QWERTY keyboard that explains every key and shortcut in plain English. Press keys on a real keyboard, or tap the virtual keycaps on a touch screen, and KeySense shows the keys, what they do, where they work, and the browser's own key event data.
 
-**Live:** https://keyboard.ktmedu.dev · **Part of:** [KTM EduTech](https://www.ktmedu.dev) · **Version:** 2.0.0 · **Design system:** KTM EduTech v1.0.0 (with [documented exceptions](docs/DESIGN-EXCEPTIONS.md))
+**Live:** https://keyboard.ktmedu.dev · **Repository:** https://github.com/KTM-EduTech/Interactive-QWERTY · **Part of:** [KTM EduTech](https://www.ktmedu.dev) · **Version:** 2.0.0 · **Design system:** KTM EduTech v1.0.0 (with [approved exceptions](docs/DESIGN-EXCEPTIONS.md))
 
 ## Features
 
@@ -51,6 +51,7 @@ No build step and no dependencies at runtime, apart from Google Fonts and the Im
 ## Run locally
 
 ```bash
+git clone https://github.com/KTM-EduTech/Interactive-QWERTY.git && cd Interactive-QWERTY
 python3 -m http.server 8765
 # open http://localhost:8765
 ```

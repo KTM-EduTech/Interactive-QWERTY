@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Repository | `KTM-EduTech/Interactive-QWERTY` (public), branch `main` |
+| Repository | https://github.com/KTM-EduTech/Interactive-QWERTY (public), branch `main` |
 | Vercel team | `ktm-edutech` (`team_jSglXk8BvFCFR8juiSINKQaS`) |
 | Vercel project | `interactive-qwerty` · Framework preset **Other** · no build command · output = repo root |
-| Production domain | `keyboard.ktmedu.dev` |
+| Production domain | https://keyboard.ktmedu.dev |
 | Commit author | Kyd Tantano Masong `<176135271+KTM-EduTech@users.noreply.github.com>` (GitHub email privacy stays on) |
 
 Vercel deploys **production** from every push to `main` and a **preview** URL for every other branch and pull request.
@@ -16,7 +16,7 @@ Vercel deploys **production** from every push to `main` and a **preview** URL fo
 2. Edit files in the browser (pencil icon), or press `.` to open github.dev. Commit to your feature branch with a short message such as `Add Google Slides shortcuts`.
 3. Choose **Compare & pull request**. Vercel comments with a **Preview** link; check the change there, including inside Google Sites if relevant.
 4. **Merge pull request** → Vercel deploys production to `keyboard.ktmedu.dev` in under a minute.
-5. Release: **Releases › Draft a new release** → tag `v2.0.1` (target `main`), title `KeySense 2.0.1`, paste the CHANGELOG entry → **Publish release**.
+5. Release: **Releases › Draft a new release** → tag `v2.0.1` (target `main`), title `KeySense 2.0.1`, paste the CHANGELOG entry → **Publish release**. Release notes for each version are kept in `docs/releases/`.
 
 Also bump the version in `index.html` (the `?v=` asset query strings and the About dialog), in `app.js` (`version`) and in `CHANGELOG.md`, so browsers fetch the new files.
 
