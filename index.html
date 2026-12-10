@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="theme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KeySense · QWERTY Keyboard &amp; Shortcut Inspector · KTM EduTech</title>
+  <meta name="description" content="An interactive QWERTY keyboard that explains every key and shortcut in plain English. Press real keys or tap the virtual keycaps. A KTM EduTech classroom tool by Kyd Tantano Masong.">
+  <meta name="author" content="Kyd Tantano Masong · KTM EduTech">
+  <meta name="theme-color" content="#1C2B42">
+  <meta name="ktm-design-system" content="1.0.0">
+  <meta property="og:title" content="KeySense · QWERTY Keyboard &amp; Shortcut Inspector">
+  <meta property="og:description" content="Press any key or shortcut and see what it does, in plain English. Windows and macOS.">
+  <meta property="og:url" content="https://keyboard.ktmedu.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ik.imagekit.io/ktmedutech/KYDMASONG%20NET/Logo/Signature%20Gold%20(blackbg).png?updatedAt=1794056394378">
+  <link rel="canonical" href="https://keyboard.ktmedu.dev/">
+  <link rel="icon" type="image/png" href="https://ik.imagekit.io/ktmedutech/KYDMASONG%20NET/Logo/Signature%20Gold%20(blackbg).png?updatedAt=1794056394378">
+  <link rel="apple-touch-icon" href="https://ik.imagekit.io/ktmedutech/KYDMASONG%20NET/Logo/Signature%20Gold%20(blackbg).png?updatedAt=1794056394378">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="assets/css/ktm-tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/app.css?v=2.0.0">
+  <script src="assets/js/shortcuts.js?v=2.0.0" defer></script>
+  <script src="assets/js/app.js?v=2.0.0" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#keyboardStage">Skip to the keyboard</a>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <a class="brand" href="https://www.ktmedu.dev" target="_blank" rel="noopener" aria-label="KTM EduTech home (opens in a new tab)">
+        <span class="brand-mark" data-fallback="KTM">
+          <img src="https://ik.imagekit.io/ktmedutech/KYDMASONG%20NET/Logo/Signature%20Gold%20(blackbg).png?updatedAt=1794056394378" alt="" width="36" height="36" decoding="async">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">KeySense</span>
+          <span class="brand-sub">QWERTY Keyboard &amp; Shortcut Inspector</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnTheme" aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnInfo" aria-haspopup="dialog" aria-controls="aboutDialog" aria-label="About and guide" title="About &amp; guide">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <!-- Controls -->
+    <section class="toolbar" aria-label="Inspector settings">
+      <div class="segmented" role="group" aria-label="Operating system">
+        <button type="button" class="seg-btn" data-os="win" aria-pressed="true">Windows / PC</button>
+        <button type="button" class="seg-btn" data-os="mac" aria-pressed="false">macOS</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Keyboard layout">
+        <button type="button" class="seg-btn" data-layout="tkl" aria-pressed="true">TKL 80%</button>
+        <button type="button" class="seg-btn" data-layout="full" aria-pressed="false">Full 100%</button>
+      </div>
+      <div class="toolbar-spacer"></div>
+      <button type="button" class="btn btn-secondary" id="btnSound" aria-pressed="true">
+        <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/></svg>
+        <span class="btn-label" id="soundLabel">Sound on</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="btnReset" title="Release latched modifiers and clear the readout">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="btn-label">Reset</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="btnLibrary" aria-haspopup="dialog" aria-controls="libraryDialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Shortcut library
+      </button>
+    </section>
+
+    <!-- Readout -->
+    <section class="readout-grid" aria-label="Key readout">
+      <article class="card readout" id="readoutCard">
+        <div class="readout-top">
+          <span class="eyebrow">Active key / combination</span>
+          <span class="badges" id="readoutBadges"></span>
+        </div>
+        <div class="combo" id="comboDisplay" aria-hidden="true">
+          <span class="combo-placeholder">Press any key, or tap a keycap below</span>
+        </div>
+        <h1 class="readout-title" id="readoutTitle">Ready when you are</h1>
+        <p class="readout-desc" id="readoutDesc">Try <kbd>Shift</kbd> + a letter, <kbd>Ctrl</kbd> + <kbd>C</kbd>, an arrow key or an F-key. Tap <strong>Ctrl</strong>, <strong>Shift</strong>, <strong>Alt</strong> or <strong>Win</strong> on the virtual keyboard to latch it, then tap a second key.</p>
+        <p class="readout-hint" id="readoutHint" hidden></p>
+        <p class="visually-hidden" id="srAnnounce" aria-live="polite" aria-atomic="true"></p>
+      </article>
+
+      <aside class="card telemetry" aria-labelledby="telemetryHeading">
+        <h2 class="eyebrow" id="telemetryHeading">Event inspector</h2>
+        <dl class="telemetry-grid">
+          <div class="tile"><dt>event.key</dt><dd id="tKey">—</dd></div>
+          <div class="tile"><dt>event.code</dt><dd id="tCode">—</dd></div>
+          <div class="tile"><dt>keyCode</dt><dd id="tKeyCode">—</dd></div>
+          <div class="tile"><dt>location</dt><dd id="tLocation">—</dd></div>
+          <div class="tile tile-wide"><dt>Active modifiers</dt><dd id="tMods">None</dd></div>
+          <div class="tile"><dt>repeat</dt><dd id="tRepeat">—</dd></div>
+          <div class="tile"><dt>Source</dt><dd id="tSource">—</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Quick demos -->
+    <section class="demos" aria-labelledby="demosHeading">
+      <h2 class="eyebrow" id="demosHeading">Try a shortcut</h2>
+      <div class="chip-row" id="demoChips"></div>
+    </section>
+
+    <!-- Keyboard -->
+    <section class="stage-wrap" aria-label="Virtual keyboard">
+      <div class="stage-bar">
+        <span class="listen-pill" id="listenPill" data-state="idle">
+          <span class="listen-dot" aria-hidden="true"></span>
+          <span id="listenText">Click the keyboard to start listening</span>
+        </span>
+        <span class="stage-note" id="stageNote">Browser shortcuts are intercepted while the keyboard has focus. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to move on.</span>
+      </div>
+      <div class="stage-scroll" id="stageScroll">
+        <div class="keyboard" id="keyboardStage" tabindex="0" role="group"
+             aria-label="Virtual QWERTY keyboard. Type on your keyboard or tap keys. Press Escape then Tab to leave."
+             aria-describedby="stageNote">
+          <div class="kb-bezel">
+            <span class="kb-badge">KEYSENSE · MK-87</span>
+            <span class="kb-leds" aria-label="Lock lights">
+              <span class="led" id="ledCaps"><span class="led-dot" aria-hidden="true"></span>Caps</span>
+              <span class="led" id="ledNum"><span class="led-dot" aria-hidden="true"></span>Num</span>
+              <span class="led" id="ledScroll"><span class="led-dot" aria-hidden="true"></span>Scroll</span>
+            </span>
+          </div>
+          <div class="kb-plate" id="kbPlate"></div>
+        </div>
+      </div>
+      <p class="scroll-hint" id="scrollHint" hidden>Swipe sideways to see the whole keyboard, or turn your device to landscape.</p>
+    </section>
+
+    <!-- History -->
+    <section class="card history" aria-labelledby="historyHeading">
+      <div class="history-head">
+        <h2 class="eyebrow" id="historyHeading">Recent history</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearHistory">Clear</button>
+      </div>
+      <ol class="history-list" id="historyList" aria-label="Recently pressed keys. Select one to show it again."></ol>
+      <p class="history-empty" id="historyEmpty">No keys yet. Your last 12 keys and shortcuts appear here; select one to see it again.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 <a href="https://www.ktmedu.dev" target="_blank" rel="noopener">KTM EduTech</a> by <a href="https://www.kydmasong.net" target="_blank" rel="noopener">Kyd Tantano Masong</a> · MIT Licence · Designed for interactive learning.</p>
+  </footer>
+
+  <!-- Shortcut library -->
+  <dialog class="modal modal-library" id="libraryDialog" aria-labelledby="libraryTitle">
+    <div class="modal-head">
+      <div>
+        <h2 class="modal-title" id="libraryTitle">Shortcut library</h2>
+        <p class="modal-sub" id="librarySub">Windows shortcuts · select one to see it on the keyboard</p>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close shortcut library">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="library-controls">
+      <label class="visually-hidden" for="librarySearch">Search shortcuts</label>
+      <input type="search" class="input" id="librarySearch" placeholder="Search: copy, screenshot, tab, zoom…" autocomplete="off" spellcheck="false">
+      <div class="chip-row chip-row-wrap" id="libraryFilters" role="group" aria-label="Filter by category"></div>
+    </div>
+    <div class="library-body">
+      <p class="library-count" id="libraryCount" aria-live="polite"></p>
+      <ul class="library-list" id="libraryList"></ul>
+    </div>
+  </dialog>
+
+  <!-- About & guide -->
+  <dialog class="modal modal-about" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="modal-head">
+      <div class="about-brand">
+        <span class="brand-mark brand-mark-lg" data-fallback="KTM">
+          <img src="https://ik.imagekit.io/ktmedutech/KYDMASONG%20NET/Logo/Signature%20Gold%20(blackbg).png?updatedAt=1794056394378" alt="KTM EduTech" width="48" height="48" decoding="async" loading="lazy">
+        </span>
+        <div>
+          <h2 class="modal-title" id="aboutTitle">About KeySense</h2>
+          <p class="modal-sub">Version 2.0.0 · KTM EduTech Design System v1.0</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close about and guide">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body prose">
+      <p class="lead">KeySense explains what every key and shortcut does, in plain English. Press keys on your real keyboard, or tap the keycaps on screen.</p>
+
+      <h3>How to use it</h3>
+      <ol>
+        <li><strong>Click or tap the keyboard</strong> so it starts listening. The pill above the keyboard says <em>Listening</em>.</li>
+        <li><strong>Press any key or combination.</strong> The big readout shows the keys, what they do and where they work.</li>
+        <li><strong>Choose Windows / PC or macOS.</strong> Meanings and key names change to match, for example <kbd>Ctrl</kbd>&nbsp;<kbd>C</kbd> on Windows and <kbd>⌘</kbd>&nbsp;<kbd>C</kbd> on a Mac.</li>
+        <li><strong>Open the Shortcut library</strong> to search or filter more than 140 shortcuts and keys for each system. Select one and it is played on the keyboard.</li>
+        <li>Select an item in <strong>Recent history</strong> to show it again.</li>
+      </ol>
+
+      <h3>Modifier latching (for mouse and touch)</h3>
+      <p>On a touch screen you can't hold two keys at once, so modifiers <em>latch</em>. Tap <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd>/<kbd>Option</kbd> or <kbd>Win</kbd>/<kbd>Cmd</kbd> and it stays on, with a gold outline. Tap more modifiers if you need them, then tap the main key. The combination runs and the latches release. Tap a latched modifier again, or press <strong>Reset</strong>, to release it early. Latches also apply to the next key you type on a real keyboard.</p>
+
+      <h3>The event inspector</h3>
+      <ul>
+        <li><code>event.key</code> is the <em>character or meaning</em> produced, and depends on the keyboard language, Shift and Caps Lock.</li>
+        <li><code>event.code</code> is the <em>physical position</em> of the key, the same on every layout. That's why the right keycap lights up even on a Thai or AZERTY keyboard.</li>
+        <li><code>keyCode</code> is the older numeric code. It's deprecated but still common in tutorials.</li>
+        <li><code>location</code> tells left and right modifiers, and number-pad keys, apart.</li>
+      </ul>
+
+      <h3>Classroom ideas</h3>
+      <ul>
+        <li>Project it and play <em>shortcut bingo</em>: call out a task ("undo", "new tab") and pupils find the keys.</li>
+        <li>Filter the library by <strong>Classroom essentials</strong> for a starter set to teach first.</li>
+        <li>Compare Windows and macOS: switch the toggle and look at the "Other system" hint.</li>
+        <li>Use the inspector in a coding lesson to show the difference between <code>key</code> and <code>code</code>.</li>
+        <li>Add <code>?os=mac</code>, <code>?layout=full</code>, <code>?theme=dark</code> or <code>?sound=off</code> to the address to open it pre-set.</li>
+      </ul>
+
+      <h3>Limitations</h3>
+      <ul>
+        <li>Shortcuts tagged <strong>OS-level</strong> (for example <kbd>Alt</kbd>&nbsp;<kbd>Tab</kbd>, <kbd>Win</kbd>&nbsp;<kbd>L</kbd>, <kbd>⌘</kbd>&nbsp;<kbd>Space</kbd>, <kbd>Ctrl</kbd>&nbsp;<kbd>Alt</kbd>&nbsp;<kbd>Del</kbd>) are handled by the operating system, so the page may never see them. Tap them on the virtual keyboard instead.</li>
+        <li>Browsers don't let a page block a few shortcuts, such as closing the tab or opening a new window.</li>
+        <li>The <kbd>fn</kbd> key and media keys aren't reported to web pages.</li>
+        <li>On macOS, keys released while <kbd>⌘</kbd> is held send no release event; KeySense releases them when <kbd>⌘</kbd> comes up.</li>
+        <li>Macs have no Num Lock or Scroll Lock, so those lights stay off unless you tap the keys on screen.</li>
+        <li>Printed legends show a US (ANSI) layout. Other layouts still light up the right physical key.</li>
+        <li>When KeySense is embedded in a page (such as Google Sites), click it first so it receives your key presses.</li>
+      </ul>
+
+      <h3>Keyboard access</h3>
+      <p>While the virtual keyboard has focus, keys like <kbd>Tab</kbd> and the arrows are captured so you can inspect them. Press <kbd>Esc</kbd>, then <kbd>Tab</kbd>, to move focus out. Everywhere else on the page, <kbd>Tab</kbd> works as usual.</p>
+
+      <h3>Licence &amp; credits</h3>
+      <p>Released under the MIT Licence. Free to use, adapt and share, with the copyright notice kept.</p>
+      <p>Designed and developed by <strong>Kyd Tantano Masong</strong> for <strong>KTM EduTech</strong>.<br>
+        <a href="https://www.kydmasong.net" target="_blank" rel="noopener">www.kydmasong.net</a> ·
+        <a href="https://www.ktmedu.dev" target="_blank" rel="noopener">ktmedu.dev</a> ·
+        <a href="https://keyboard.ktmedu.dev" target="_blank" rel="noopener">keyboard.ktmedu.dev</a>
+      </p>
+      <p class="fineprint">No data leaves your device. Your settings (theme, system, layout and sound) are kept in this browser only.</p>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">KeySense needs JavaScript to read key presses. Please enable it and reload.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   KTM EduTech Brand System — Design Tokens (CSS custom properties)
+   Version: 1.0.0  ·  Released: 2026-11-24
+   Baseline: reference/bp-ktm.v1.0.html
+   Source of truth: tokens/ktm-tokens.json — keep both files in step.
+
+   Usage
+     <link rel="stylesheet" href="ktm-tokens.css">
+     Light theme applies by default (:root). Add class="theme-dark" to <html>,
+     <body> or any container to switch that subtree to the dark theme.
+     .theme-light can be used to force light inside a dark subtree.
+
+   This file contains variables only — no selectors that style elements.
+   Component classes live in ktm-components.css.
+   ========================================================================== */
+
+:root {
+  --ktm-design-system-version: "1.0.0";
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Courier New', monospace;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --type-display-size: 32px;  --type-display-weight: 700; --type-display-leading: 1.2;
+  --type-h2-size: 22px;       --type-h2-weight: 600;      --type-h2-leading: 1.3;
+  --type-h3-size: 16px;       --type-h3-weight: 600;      --type-h3-leading: 1.4;
+  --type-body-size: 14px;     --type-body-weight: 400;    --type-body-leading: 1.6;
+  --type-caption-size: 12px;  --type-caption-weight: 500; --type-caption-tracking: 0.05em;
+
+  /* ---- Radius ---------------------------------------------------------- */
+  --radius-sm: 8px;      /* segmented-control items        [rounded-lg]  */
+  --radius-md: 12px;     /* buttons, inputs, small cards   [rounded-xl]  */
+  --radius-lg: 16px;     /* cards, panels, floating nav    [rounded-2xl] */
+  --radius-xl: 24px;     /* hero / feature containers      [rounded-3xl] */
+  --radius-pill: 9999px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-button: 220ms;
+  --duration-card: 250ms;
+  --duration-toast: 300ms;
+  --duration-standard: 350ms;
+  --duration-preloader-fade: 500ms;
+  --lift-button: -1px;
+  --lift-card: -2px;
+
+  /* ---- Effects --------------------------------------------------------- */
+  --blur-glass: 14px;
+  --blur-header: 16px;
+
+  /* ---- Layout (reference values; CSS cannot use vars in @media) -------- */
+  --bp-tablet: 768px;
+  --bp-laptop: 992px;
+  --bp-desktop: 1200px;
+  --container-max: 1280px;
+  --touch-target-min: 44px;
+  --header-logo-height: 2.35rem;
+  --header-logo-height-scrolled: 1.85rem;
+
+  /* ---- Semantic status (PROVISIONAL in v1.0) --------------------------- */
+  --status-success: #059669;
+  --status-warning: #D97706;
+  --status-error:   #E11D48;
+}
+
+/* ---- Light theme (default) --------------------------------------------- */
+:root, .theme-light {
+  --bg-canvas: #F8F9FB;
+  --bg-surface: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-glass-scrolled: rgba(255, 255, 255, 0.94);
+  --bg-neutral: #EEF1F6;
+  --text-primary: #1C2B42;
+  --text-secondary: #526074;
+  --border-hairline: #DCE2EC;
+  --btn-primary-bg: #1C2B42;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #162337;
+
+  --accent-gold: #B08B26;
+  --accent-gold-hover: #96741E;
+  --accent-gold-subtle: rgba(176, 139, 38, 0.08);
+  --accent-gold-border: rgba(176, 139, 38, 0.45);
+  --accent-gold-glow: 0 4px 16px -2px rgba(176, 139, 38, 0.22);
+  --accent-gold-focus-ring: 0 0 0 3px rgba(176, 139, 38, 0.22);
+  --shadow-subtle: 0 4px 20px -2px rgba(28, 43, 66, 0.05);
+  --shadow-sticky: 0 8px 30px -4px rgba(28, 43, 66, 0.08);
+
+  --status-success: #059669;
+  --status-warning: #D97706;
+  --status-error:   #E11D48;
+
+  color-scheme: light;
+}
+
+/* ---- Dark theme --------------------------------------------------------- */
+.theme-dark {
+  --bg-canvas: #1C2B42;
+  --bg-surface: #233552;
+  --bg-glass: rgba(28, 43, 66, 0.86);
+  --bg-glass-scrolled: rgba(20, 31, 48, 0.95);
+  --bg-neutral: #162235;
+  --text-primary: #F1F5F9;
+  --text-secondary: #9FB0C7;
+  --border-hairline: #2F4568;
+  --btn-primary-bg: #E2E8F0;
+  --btn-primary-text: #1C2B42;
+  --btn-primary-hover: #FFFFFF;
+
+  --accent-gold: #C9A227;
+  --accent-gold-hover: #E3B830;
+  --accent-gold-subtle: rgba(201, 162, 39, 0.12);
+  --accent-gold-border: rgba(201, 162, 39, 0.55);
+  --accent-gold-glow: 0 4px 18px -2px rgba(201, 162, 39, 0.28);
+  --accent-gold-focus-ring: 0 0 0 3px rgba(201, 162, 39, 0.25);
+  --shadow-subtle: 0 4px 24px -2px rgba(0, 0, 0, 0.28);
+  --shadow-sticky: 0 10px 32px -4px rgba(0, 0, 0, 0.45);
+
+  --status-success: #34D399;
+  --status-warning: #FBBF24;
+  --status-error:   #FB7185;
+
+  color-scheme: dark;
+}

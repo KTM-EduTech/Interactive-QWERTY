@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local tooling and test output
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+test-results/
+screenshots/
+
+# Vercel
+.vercel/
+
+# Secrets (never commit)
+.env
+.env.*
